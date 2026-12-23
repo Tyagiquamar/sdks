@@ -101,10 +101,10 @@ export const bigIntComparator =
     }
 
     if (order === 'asc') {
-      return xA > xB ? 1 : -1;
+      return xA < xB ? -1 : xA > xB ? 1 : 0;
     }
 
-    return xA > xB ? -1 : 1;
+    return xA < xB ? 1 : xA > xB ? -1 : 0;
   };
 
 const _get = (data: unknown, path: string[]): unknown => {

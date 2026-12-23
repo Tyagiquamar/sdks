@@ -131,6 +131,14 @@ describe('bigIntComparator', () => {
     expect(cmpMixed({ v: null }, { v: undefined })).toBe(0);
   });
 
+  test('returns zero when bigint keys are equal', () => {
+    const cmpAsc = bigIntComparator<{ v: bigint }>((x) => x.v);
+    expect(cmpAsc({ v: 5n }, { v: 5n })).toBe(0);
+
+    const cmpDesc = bigIntComparator<{ v: bigint }>((x) => x.v, 'desc');
+    expect(cmpDesc({ v: 5n }, { v: 5n })).toBe(0);
+  });
+
   test('works with very large bigints', () => {
     const items = [{ v: 2n ** 256n - 1n }, { v: 0n }, { v: 1n }];
     items.sort(bigIntComparator((x) => x.v));
